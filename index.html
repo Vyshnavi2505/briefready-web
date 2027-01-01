@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady: client requests to clear project briefs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#home"><span>✓</span> BriefReady</a>
+    <nav aria-label="Main">
+      <a href="#example">Example</a><a href="#workspace">Dashboard</a><a href="#about">About</a>
+    </nav>
+    <button id="theme" aria-label="Switch color theme">🌓</button>
+  </header>
+
+  <section id="home" class="hero">
+    <div>
+      <h1>Know what the client asked for, and what they didn’t</h1>
+      <p>BriefReady turns a messy email or chat message into an editable project brief. It quotes the client’s own words and flags everything that still needs a decision.</p>
+      <a class="button primary" href="#workspace">Get Started</a>
+    </div>
+    <figure class="demo" aria-label="Preview of an analyzed request">
+      <p>“Build a <mark>modern</mark> website <mark>quickly</mark>.”</p>
+      <div class="tag ok">✓ A website is requested</div>
+      <div class="tag warn">? “modern” and “quickly” need detail</div>
+      <div class="tag gap">＋ Budget, pages and audience are missing</div>
+    </figure>
+  </section>
+
+  <section id="example" class="band">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>📋 Paste</b> Drop in the request exactly as the client wrote it: <i>“We need a logo, something simple.”</i></li>
+      <li><b>🔍 Review</b> “A logo is requested” is confirmed with its quote. “Simple” is flagged as unclear.</li>
+      <li><b>📤 Send</b> Edit the questions, then copy, download or print the brief.</li>
+    </ol>
+  </section>
+
+  <main id="workspace">
+    <h2>Dashboard</h2>
+    <section id="input" class="card">
+      <label for="request">Client request</label>
+      <textarea id="request" rows="7" placeholder="Paste an email or chat message here."></textarea>
+      <div class="actions samples">
+        <span>Try a sample:</span>
+        <button data-sample="web">Website</button>
+        <button data-sample="mobile">Mobile app</button>
+        <button data-sample="design">Graphic design</button>
+        <button data-sample="software">Software</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <div class="actions">
+        <button id="generate" class="primary">Generate Brief</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+
+    <div id="loading" class="card state" hidden role="status">
+      <span class="spinner" aria-hidden="true"></span><p id="stage">Reading the request…</p>
+      <progress id="progress" max="100" value="0">Working</progress>
+    </div>
+    <div id="empty" class="card state"><b>No brief yet</b><br>Paste a request or try a sample, then select Generate Brief.</div>
+
+    <div id="results" hidden>
+      <div id="stats" class="stats"></div>
+      <div class="actions toolbar">
+        <button id="copyAll" class="primary">Copy Full Brief</button>
+        <button id="download">Download TXT</button>
+        <button id="print">Print</button>
+      </div>
+      <nav class="jump" aria-label="Brief sections">
+        <a href="#overview">Overview</a><a href="#confirmed">Confirmed</a><a href="#unclear">Unclear</a><a href="#missing">Missing</a><a href="#deliverables">Deliverables</a><a href="#questions">Questions</a><a href="#original">Original</a>
+      </nav>
+      <div id="sections"></div>
+    </div>
+  </main>
+
+  <section id="about" class="band">
+    <h2>About BriefReady</h2>
+    <p>Built for freelancers, developers, designers and small teams. Your request is sent to the BriefReady server, analyzed with keyword rules and not stored by the app. Your brief is saved in this browser. The rules understand English and can miss unusual wording, so check each brief against the original request.</p>
+  </section>
+  <footer><b>BriefReady</b><span>Clear briefs before work begins.</span><a href="#home">Back to top</a></footer>
+
+  <pre id="printArea"></pre>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
