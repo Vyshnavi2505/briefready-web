@@ -1,8 +1,8 @@
 "use strict";
 // After deploying, replace the second address with your Render URL (no slash at the end)
 const API_URL = ["localhost", "127.0.0.1", ""].includes(location.hostname)
-  ? "http://localhost:3000"
-  : "https://YOUR-SERVICE-NAME.onrender.com";
+  ? "https://briefready-fullstack.onrender.com"
+  : "https://briefready-fullstack.onrender.com";
 const STORE = "briefready-v1";
 const SAMPLES = {
   web: "Hi! We need a website for our bakery. It should have a contact form and a photo gallery, but maybe online ordering later. Make it modern and simple. We will provide the photos. We want it live quickly.",
